@@ -1,0 +1,78 @@
+/* edicion.css (29/11/2026): tipografía e interfaz de edición impresa.
+   Títulos en IM Fell English (tipos de imprenta del siglo XVII, con su irregularidad), texto e interfaz en Literata (pensada para leer mucho).
+   Se acabaron las etiquetas en mayúsculas espaciadas, las píldoras, las esquinas biseladas y los brillos: botones rectos con filete,
+   etiquetas en cursiva, tarjetas como tapas de libro con doble filete. Se carga al final para ganar a las hojas anteriores. */
+@font-face{font-family:"IM Fell English";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english/files/im-fell-english-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IM Fell English";font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english/files/im-fell-english-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/literata/files/literata-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/literata/files/literata-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-style:normal;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/literata/files/literata-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/literata/files/literata-latin-400-italic.woff2) format("woff2")}
+
+html:root{--display:"IM Fell English",Georgia,"Times New Roman",serif;--serif:"Literata",Georgia,serif;--body:"Literata",Georgia,serif;--mono:"Literata",Georgia,serif}
+html:root body{font-family:var(--body);font-size:1.0625rem;line-height:1.62}
+
+/* títulos */
+html:root .brand{font-family:var(--display);font-style:italic;font-size:1.45rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+html:root .hero h1{font-family:var(--display);font-weight:400;letter-spacing:-.01em;line-height:.96;color:var(--ink)}
+html:root .hero h1 em{font-style:italic;letter-spacing:-.01em;color:inherit}
+html:root .hero h1 .ar,html:root .hero h1 .uy{color:inherit}
+html:root .hero h1::after{display:none}
+html:root .tl-head h2,html:root .sec h2,html:root .sec>h2{font-family:var(--display);font-weight:400;font-size:clamp(2.25rem,4.4vw,3.5rem);letter-spacing:0;line-height:1}
+html:root .sec>h2::before{display:none}
+html:root #intro,html:root .hero .lead{font-family:var(--body);font-size:clamp(1.0625rem,2.6vw,1.25rem);line-height:1.6;max-width:62ch}
+
+/* etiquetas: minúsculas y cursiva, sin tracking ni caja */
+html:root .band b,html:root .chips small,html:root .nd i,html:root .legend,html:root .tick,html:root .count,
+html:root .hero .hoy b,html:root .panel #p-yrs,html:root .panel h4,html:root .panel .era,html:root .panel .tag{
+  font-family:var(--body)!important;font-style:italic;font-weight:400;text-transform:none!important;letter-spacing:0!important}
+html:root .band b,html:root .tick,html:root .legend,html:root .chips small{font-size:.8125rem}
+html:root .panel .era,html:root .panel .tag{border:0!important;background:none!important;transform:none!important;padding:0!important;box-shadow:none!important;font-size:.9375rem;border-radius:0!important}
+html:root .panel .tag+.tag::before{content:"·";margin:0 .55em 0 .1em}
+html:root .panel h4{font-family:var(--display)!important;font-style:italic;font-size:1.4rem;color:var(--pk)!important;margin:34px 0 8px}
+html:root .panel #p-bio,html:root .panel .start,html:root .panel .px span{font-family:var(--body)!important;font-size:1.0625rem;line-height:1.65}
+html:root .panel #p-bio::first-letter{font-family:var(--display)!important;font-size:3.6em;line-height:.78}
+html:root .panel #p-works .w em,html:root .panel .px b{font-family:var(--display)!important;font-weight:400;font-style:italic;font-size:1.5rem!important}
+html:root .panel #p-works .w span,html:root .panel a.ed{font-family:var(--body)!important;font-style:italic;letter-spacing:0!important;text-transform:none!important}
+
+/* botones: rectos, con filete; sin píldora, sin bisel, sin mayúsculas */
+html:root .pill,html:root .chip,html:root .btn,html:root .lnk,html:root .vermas{
+  clip-path:none!important;border-radius:0!important;box-shadow:none!important;
+  font-family:var(--body)!important;font-size:.96875rem!important;font-weight:500;letter-spacing:0!important;text-transform:none!important;
+  background:transparent;color:var(--ink);border:1px solid currentColor!important;min-height:44px;padding:.6em 1.25em;
+  transition:background-color .2s ease-out,color .2s ease-out,transform .15s ease-out}
+html:root .pill:hover,html:root .chip:hover,html:root .btn:hover,html:root .lnk:hover,html:root .vermas:hover{background:var(--ink);color:var(--bg)}
+html:root .pill:active,html:root .btn:active,html:root .chip:active{transform:scale(.97)}
+html:root .hero .btn:not(.ghost):not(.ficha){background:#F2C46B;color:#10233A;border-color:#F2C46B!important}
+html:root .hero .btn:not(.ghost):not(.ficha):hover{background:transparent;color:#F2C46B}
+html:root .btn .ico{display:none}
+html:root .chip[aria-pressed=true]::before{display:none}
+html:root .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html:root .search,html:root #buscador input{border-radius:0!important;font-family:var(--body)}
+
+/* tarjetas del tubo: tapa de libro, color liso y doble filete */
+html:root .orb .oc{
+  border-radius:3px;
+  background:color-mix(in srgb,var(--e,#9a6b2f) 62%,#07111F);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 0 8px transparent,inset 0 0 0 9px rgba(255,255,255,.22),0 16px 24px -18px #000}
+html:root .orb .oc h3{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.02;letter-spacing:0}
+html:root .orb .oc .yrs{font-family:var(--body);font-style:italic;font-size:.75rem;letter-spacing:0}
+html:root .orb .oc .mono{font-family:var(--display);font-style:italic}
+html:root .orb .oc:hover,html:root .orb .oc:focus-visible{filter:none;translate:0 -3px}
+html:root .orb .oc.sel{box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 9px transparent,inset 0 0 0 10px #fff}
+
+/* línea de tiempo: marcas cuadradas, sin halo */
+html:root .dot i,html:root .legend i{border-radius:0;box-shadow:none!important;transform:rotate(45deg)}
+html:root .dot i{width:9px;height:9px}
+
+/* ajustes tras la prueba: nombres sin cortar en las tarjetas y cabecera sin solapes */
+html:root .orb .oc h3{font-size:1.15rem;max-width:none;overflow-wrap:anywhere;hyphens:auto}
+html:root .brand{font-size:1.2rem;white-space:nowrap}
+html:root .bar-nav{gap:14px}
+html:root .bar-nav a{font-family:var(--body);font-size:.875rem;letter-spacing:0;text-transform:none}
+@media (max-width:1500px){html:root .bar-nav a[href="#chapas"]{display:none}}
+html:root .pill,html:root .pill.gift,html:root .btn,html:root .btn.ghost,html:root .hero .btn,html:root #theme,html:root #apoyar{border-radius:0!important}
+html:root .hero .btn{border-width:1px!important}
+html:root .hero .btn:not(.ghost):not(.ficha),html:root .hero-cta .btn,html:root #random{border-radius:0!important}
+@media (max-width:400px){html:root .bar-acc .pill{padding:.5em .7em;font-size:.875rem!important}html:root .bar-acc{gap:6px}}
+@media (max-width:360px){html:root .bar-acc .pill{padding:.5em .5em;font-size:.8125rem!important}html:root .bar-acc{gap:4px}}
