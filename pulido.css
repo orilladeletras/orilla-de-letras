@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:ital,wght@0,400;0,600;1,400&display=swap');
+/* Hallmark · pulido: correcciones puntuales sin cambiar la edición impresa. */
+html,body{overflow-x:clip}
+h1,h2,h3{text-wrap:balance}
+h1,h2{overflow-wrap:break-word;min-width:0}
+html:root .saltar{transition:none}
+html:root .btn:focus-visible,html:root .pill:focus-visible,html:root .chip:focus-visible,html:root .lnk:focus-visible{transition:none}
+a:active{opacity:.7}
+button:active{transform:translateY(1px)}
+/* fichas estáticas: etiquetas sin versalitas espaciadas ni monoespaciada */
+body>main nav.mig,body>main .mt{font-family:Georgia,'Times New Roman',serif;font-size:.875rem;letter-spacing:0;text-transform:none}
+body>main h2,body>main figcaption{font-family:Georgia,'Times New Roman',serif;letter-spacing:0;text-transform:none}
+body>main h2{font-size:1.2rem;font-weight:400}
+/* estilo 5/12/2026: letras sin serifa y cuadros redondeados */
+html:root{--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+html:root body{font-family:var(--body)}
+html:root body h1,html:root body h2,html:root body h3,html:root body .brand{font-family:var(--display);font-weight:700;font-style:normal;letter-spacing:-.02em}
+html:root body h1 em{font-style:normal}
+html:root body .orb .oc h3{font-weight:700;font-size:1.1rem}
+html:root body .orb .oc .yrs,html:root body .orb .oc .mono{font-family:var(--body);font-style:normal}
+html:root body .orb .oc{border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 18px 30px -18px #000}
+html:root body .card,html:root body .visor{border-radius:20px!important;box-shadow:0 14px 34px -22px rgba(7,17,31,.55)}
+html:root body .visor .v-img,html:root body .visor .v-mono{border-radius:14px}
+html:root body .visor button,html:root body .pill,html:root body .btn,html:root body .chip,html:root body #theme,html:root body #apoyar{border-radius:999px!important}
+html:root body .search,html:root body #buscador input,html:root body #q{border-radius:999px!important;font-family:var(--body)}
+body>main nav.mig,body>main .mt,body>main h2,body>main figcaption{font-family:var(--body,'Figtree',system-ui,sans-serif)}
+body>main h1,body>main h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700}
+body>main{font-family:'Figtree',system-ui,sans-serif}
+html:root body .orb .oc{padding:10px 8px}
+html:root body .orb .oc h3{font-size:.95rem;overflow-wrap:break-word;hyphens:manual}
+html:root body .visor button{white-space:nowrap}
+html:root:root body .orb .oc h3{font-size:.9rem;max-width:100%;overflow-wrap:break-word;word-break:normal;hyphens:manual;letter-spacing:-.02em}
