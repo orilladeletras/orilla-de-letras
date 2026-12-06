@@ -30,3 +30,7 @@ html:root body .orb .oc{padding:10px 8px}
 html:root body .orb .oc h3{font-size:.95rem;overflow-wrap:break-word;hyphens:manual}
 html:root body .visor button{white-space:nowrap}
 html:root:root body .orb .oc h3{font-size:.9rem;max-width:100%;overflow-wrap:break-word;word-break:normal;hyphens:manual;letter-spacing:-.02em}
+/* sin panel delante del remolino */
+html:root body .visor{display:none!important}
+/* sin línea de tiempo */
+html:root body .tl-wrap,html:root body a[href="#tiempo"]{display:none!important}
